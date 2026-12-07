@@ -6,6 +6,7 @@ import Button from "./Button";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -33,7 +34,8 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={href}
-                className="group relative transition duration-300 hover:text-fuchsia-100"
+                onClick={() => setMenuOpen(false)}
+                className="group relative transition duration-300 hover:text-cyan-100"
               >
                 <span className="relative z-10">{link.label}</span>
                 <span className="absolute inset-x-0 -bottom-2 h-px origin-left scale-x-0 bg-[#bf12ee] shadow-[0_0_18px_rgba(191,18,238,0.72)] transition duration-300 group-hover:scale-x-100" />
@@ -43,11 +45,18 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button variant="outline" href="/#contact" className="px-5 py-2.5 hover:scale-[1.02] hover:shadow-[0_20px_60px_rgba(191,18,238,0.18)]">
+          <Button variant="outline" href="/#contact" className="hidden px-5 py-2.5 hover:scale-[1.02] hover:shadow-[0_20px_60px_rgba(34,211,238,0.18)] md:inline-flex">
             Contact
           </Button>
+          <button type="button" className="grid size-10 place-items-center rounded-full border border-white/15 text-white md:hidden" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+            <span className="text-xl leading-none">{menuOpen ? "×" : "☰"}</span>
+          </button>
         </div>
       </div>
+      {menuOpen && <nav className="mx-auto mt-2 flex max-w-7xl flex-col gap-1 rounded-3xl border border-white/10 bg-[#100c19]/95 p-3 text-sm text-slate-200 shadow-2xl backdrop-blur-2xl md:hidden">
+        {navLinks.map((link) => <a key={link.href} href={link.href.startsWith("#") ? `/${link.href}` : link.href} onClick={() => setMenuOpen(false)} className="rounded-2xl px-4 py-3 transition hover:bg-violet-400/10 hover:text-cyan-200">{link.label}</a>)}
+        <a href="/#contact" onClick={() => setMenuOpen(false)} className="rounded-2xl px-4 py-3 text-cyan-200 transition hover:bg-cyan-400/10">Contact</a>
+      </nav>}
     </header>
   );
 }

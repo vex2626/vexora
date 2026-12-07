@@ -34,7 +34,7 @@ export default function Hero() {
             >
                 <Ferrofluid
                     className="absolute inset-0"
-                    colors={["#7C3AED", "#6366F1", "#7C3AED", "#06B6D4"]}
+                    colors={["#7C3AED", "#22D3EE", "#8B5CF6", "#38BDF8"]}
                     speed={0.1}
                     scale={1.05}
                     turbulence={0.8}
@@ -62,7 +62,7 @@ export default function Hero() {
 >
   <span className="animated-gradient-text">Where</span>{' '}
   <span className="text-slate-100">Ideas Become</span>{' '}
-  <span className="text-transparent animated-gradient-text drop-shadow-[0_0_38px_rgba(191,18,238,0.55)]">Software</span>
+  <span className="text-transparent animated-gradient-text drop-shadow-[0_0_38px_rgba(34,211,238,0.38)]">Software</span>
 </motion.h1>
 
 <motion.div variants={fadeUp} className="pt-6">

@@ -1,6 +1,8 @@
 import Background from "../components/Background";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
+import TechCarousel from "../components/TechCarousel";
+import BuildFeatures from "../components/BuildFeatures";
 import FloatingLines from "../components/FloatingLines";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
@@ -13,6 +15,8 @@ export default function Home() {
       <Navbar />
       <div className="relative">
         <Hero />
+        <TechCarousel />
+        <BuildFeatures />
         <FloatingLines
           linesGradient={["#e947f5","#2f4ba2","#2fe1d6"]}
           topWavePosition={{ x: 10.0, y: 0.5, rotate: -0.4 }}
