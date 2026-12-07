@@ -24,7 +24,7 @@ export default function Navbar() {
             : "border-white/10 bg-white/[0.035] shadow-[0_18px_70px_rgba(0,0,0,0.16)]"
         }`}>
         <a href="/" className="text-base font-semibold tracking-[0.24em] text-white transition hover:text-fuchsia-100">
-          Vexora
+          Vex<span className="bg-gradient-to-r from-violet-400 to-cyan-300 bg-clip-text text-transparent">o</span>ra
         </a>
 
         <nav className="hidden gap-6 text-sm font-medium text-slate-300 md:flex lg:gap-8">
