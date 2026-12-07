@@ -20,10 +20,10 @@ export default function Navbar() {
       <div
         className={`mx-auto flex max-w-7xl items-center justify-between gap-5 rounded-full border px-5 py-3 backdrop-blur-2xl transition duration-500 sm:px-6 ${
           scrolled
-            ? "border-fuchsia-200/20 bg-[#08050d]/76 shadow-[0_24px_80px_rgba(0,0,0,0.34),0_0_70px_rgba(191,18,238,0.13)]"
+            ? "border-cyan-200/20 bg-[#08050d]/76 shadow-[0_24px_80px_rgba(0,0,0,0.34),0_0_70px_rgba(34,211,238,0.12)]"
             : "border-white/10 bg-white/[0.035] shadow-[0_18px_70px_rgba(0,0,0,0.16)]"
         }`}>
-        <a href="/" className="text-base font-semibold tracking-[0.24em] text-white transition hover:text-fuchsia-100">
+        <a href="/" className="text-base font-semibold tracking-[0.24em] text-white transition hover:text-cyan-100">
           Vex<span className="bg-gradient-to-r from-violet-400 to-cyan-300 bg-clip-text text-transparent">o</span>ra
         </a>
 
@@ -38,7 +38,7 @@ export default function Navbar() {
                 className="group relative transition duration-300 hover:text-cyan-100"
               >
                 <span className="relative z-10">{link.label}</span>
-                <span className="absolute inset-x-0 -bottom-2 h-px origin-left scale-x-0 bg-[#bf12ee] shadow-[0_0_18px_rgba(191,18,238,0.72)] transition duration-300 group-hover:scale-x-100" />
+                <span className="absolute inset-x-0 -bottom-2 h-px origin-left scale-x-0 bg-gradient-to-r from-violet-400 to-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.55)] transition duration-300 group-hover:scale-x-100" />
               </a>
             );
           })}
